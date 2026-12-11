@@ -1,8 +1,7 @@
 package javaLearning.TaskManager;
 
-public class TaskNotFoundException extends Throwable {
-    public TaskNotFoundException(int id)
-    {
-        System.out.println("\n **** CANNOT FIND " + id + " ****");
+public class TaskNotFoundException extends Exception {
+    public TaskNotFoundException(int id) {
+        super("Task " + id + " not found");
     }
 }
