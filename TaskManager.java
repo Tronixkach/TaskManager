@@ -21,25 +21,20 @@ public class TaskManager {
     }
 
     void remove(int id) throws TaskNotFoundException {
-        try {
-            if (!tasks.containsKey(id)) {
-                throw new TaskNotFoundException(id);
-            }
-            tasks.remove(id);
-        }catch (TaskNotFoundException e){}
+        if (tasks.remove(id) == null) {
+            throw new TaskNotFoundException(id);
+        }
     }
 
     void changeStatus(int id, Status status) throws TaskNotFoundException {
-        try {
-            Task task = tasks.get(id);
-            if (task == null) {
-                throw new TaskNotFoundException(id);
-            } else {
-                task.setTaskStatus(status);
-                tasks.replace(task.getID(), task);
-            }
-        }catch(TaskNotFoundException e) {}
+        Task task = tasks.get(id);
+        if (task == null) {
+            throw new TaskNotFoundException(id);
+        } else {
+            task.setTaskStatus(status);
+            tasks.replace(task.getID(), task);
         }
+    }
     public Collection<Task> getAll()
     {
         return tasks.values();
