@@ -21,7 +21,13 @@ public class Main {
         System.out.println("           TASK MANAGER");
         System.out.println("**********************************");
 
-        while(isRunning)
+        try {
+            taskManager.load();
+        } catch (IOException e) {
+            System.out.println("Could not load tasks: " + e.getMessage());
+
+        }
+            while(isRunning)
         {
             menu.getMenu();
             try {
@@ -34,7 +40,19 @@ public class Main {
             switch(choice)
             {
                 case 1:
-                    taskManager.load();
+                    if (taskManager.getAll().isEmpty()) {
+                        System.out.println("No saved tasks yet.");
+                    }
+                    else
+                    {
+                        System.out.println("\n*************************");
+                        for(Task task : taskManager.getAll())
+                        {
+
+                            System.out.println(task);
+                        }
+                        System.out.println("*************************\n");
+                    }
                     break;
                 case 2:
                     System.out.print("Enter the task: ");
@@ -43,32 +61,31 @@ public class Main {
 
                     break;
                 case 3:
-                    System.out.println("Enter which task you want change(id) and status ");
-                    System.out.print("Enter id: ");
                     try {
+                        System.out.print("Enter id: ");
                         id = Integer.parseInt(scanner.nextLine().trim());
-                        System.out.print("Enter the status(1. DONE, 2. TODO, 3. IN_PROGRESS) Write number: ");
+
+                        System.out.print("Enter the status (1. DONE, 2. TODO, 3. IN_PROGRESS): ");
                         int sts = Integer.parseInt(scanner.nextLine().trim());
-                        switch (sts) {
-                            case 1:
-                                status = Status.valueOf("DONE");
-                                taskManager.changeStatus(id, status);
-                                break;
-                            case 2:
-                                status = Status.valueOf("TODO");
-                                taskManager.changeStatus(id, status);
-                                break;
-                            case 3:
-                                status = Status.valueOf("IN_PROGRESS");
-                                taskManager.changeStatus(id, status);
-                                break;
-                            default:
-                                System.out.println("In the next time write only 1, 2, 3");
-                                continue;
+
+                        Status newStatus = switch (sts) {
+                            case 1 -> Status.DONE;
+                            case 2 -> Status.TODO;
+                            case 3 -> Status.IN_PROGRESS;
+                            default -> null;
+                        };
+
+                        if (newStatus == null) {
+                            System.out.println("Write only 1, 2 or 3");
+                            break;
                         }
-                    }catch(Exception e )
-                    {
-                        System.out.println("Write number \n");
+
+                        taskManager.changeStatus(id, newStatus);
+                        System.out.println("Status changed");
+                    } catch (NumberFormatException e) {
+                        System.out.println("Write a number");
+                    } catch (TaskNotFoundException e) {
+                        System.out.println(e.getMessage());   // Task 4 not found
                     }
                     break;
                 case 4:
@@ -76,9 +93,10 @@ public class Main {
                         System.out.print("Enter which task you want to delete(id): ");
                         id = Integer.parseInt(scanner.nextLine().trim());
                         taskManager.remove(id);
-                    }catch(Exception e )
-                    {
-                        System.out.println("Write number \n");
+                    } catch (NumberFormatException e) {
+                        System.out.println("Write a number");
+                    } catch (TaskNotFoundException e) {
+                        System.out.println(e.getMessage());
                     }
                     break;
                 case 5:
