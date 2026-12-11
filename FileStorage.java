@@ -8,7 +8,7 @@ import java.util.Collection;
 import java.util.List;
 
 public class FileStorage implements  Storage{
-    private Path path;
+    private final Path path;
 
 
     FileStorage(String path)
@@ -21,19 +21,19 @@ public class FileStorage implements  Storage{
         Task task;
         if(Files.notExists(path) || !Files.isRegularFile(path))
         {
-            System.out.println("File not found");
+            return tasks;
         }
         else {
             try (BufferedReader reader = new BufferedReader(new FileReader(path.toFile()))) {
                 String line;
                 while ((line = reader.readLine()) != null) {
-                    if(line.isBlank()){continue;}
+                    if (line.isBlank()) {
+                        continue;
+                    }
                     String[] pairs = line.split(";", 3);
                     task = new Task(Integer.parseInt(pairs[0]), pairs[2], Status.valueOf(pairs[1]));
                     tasks.add(task);
                 }
-            } catch (FileNotFoundException e) {
-                System.out.println("File not found");
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
