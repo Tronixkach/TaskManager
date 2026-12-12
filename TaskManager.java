@@ -40,7 +40,7 @@ public class TaskManager {
         return tasks.values();
     }
 
-    public void load() throws IOException {
+    public void load() throws IOException, StorageException {
         List<Task> loaded = storage.load();
         tasks.clear();
         notedTask = 0;
@@ -50,12 +50,8 @@ public class TaskManager {
                 notedTask = task.getID();
             }
         }
-        for(Task task : tasks.values())
-        {
-            System.out.println(task);
-        }
 
     }
 
-    public void save() throws IOException { storage.save(tasks.values()); }
+    public void save() throws IOException, StorageException { storage.save(tasks.values()); }
 }
