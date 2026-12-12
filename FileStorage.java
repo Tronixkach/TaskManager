@@ -55,6 +55,7 @@ public class FileStorage implements  Storage{
                 writer.write(task.getID() +";" + task.getTaskStatus() + ";" + task.getTitle());
                 writer.newLine();
             }
+            System.out.println("These tasks is saved");
         }catch(IOException e)
         {
             System.out.println("Could not write " );
