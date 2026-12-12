@@ -5,13 +5,11 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) throws IOException, InputMismatchException, TaskNotFoundException {
+    public static void main(String[] args) throws StorageException, InputMismatchException, TaskNotFoundException {
         boolean isRunning = true;
         Menu menu = new Menu();
         int choice = 0;
-        int howMuchTasks = 0;
         String filePath = "javaLearning/TaskManager/Tasks.txt";
-        Status status = Status.valueOf("TODO");
         FileStorage fileStorage = new FileStorage(filePath);
         TaskManager taskManager = new TaskManager(fileStorage);
         Scanner scanner = new Scanner(System.in);
@@ -25,9 +23,9 @@ public class Main {
             taskManager.load();
         } catch (IOException e) {
             System.out.println("Could not load tasks: " + e.getMessage());
-
         }
-            while(isRunning)
+
+        while(isRunning)
         {
             menu.getMenu();
             try {
@@ -57,8 +55,13 @@ public class Main {
                 case 2:
                     System.out.print("Enter the task: ");
                     String title = scanner.nextLine();
-                    taskManager.addTask(title);
-
+                    if(!title.isBlank()) {
+                        taskManager.addTask(title);
+                    }
+                    else
+                    {
+                        System.out.println("Title is empty");
+                    }
                     break;
                 case 3:
                     try {
@@ -100,8 +103,12 @@ public class Main {
                     }
                     break;
                 case 5:
-                    taskManager.save();
-                    System.out.println("These tasks is saved");
+                    try {
+                        taskManager.save();
+                        System.out.println("These tasks is saved");
+                    } catch (StorageException | IOException e) {
+                        System.out.println(e.getMessage());
+                    }
                     break;
                 case 6:
                     isRunning = false;
