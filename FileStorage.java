@@ -16,7 +16,7 @@ public class FileStorage implements  Storage{
         this.path = Path.of(path);
     }
     @Override
-    public List<Task> load(){
+    public List<Task> load() throws StorageException{
         List<Task> tasks = new ArrayList<>();
         Task task;
         if(Files.notExists(path) || !Files.isRegularFile(path))
@@ -34,7 +34,7 @@ public class FileStorage implements  Storage{
                     task = new Task(Integer.parseInt(pairs[0]), pairs[2], Status.valueOf(pairs[1]));
                     tasks.add(task);
                 }
-            } catch (IOException e) {
+            } catch (IOException | NumberFormatException | ArrayIndexOutOfBoundsException e) {
                 throw new RuntimeException(e);
             }
         }
@@ -43,23 +43,14 @@ public class FileStorage implements  Storage{
 
 
     @Override
-    public void save(Collection<Task> tasks) throws IOException {
-        if(Files.notExists(path) || !Files.isRegularFile(path))
-        {
-            Files.createFile(path);
-        }
-        try(BufferedWriter writer = Files.newBufferedWriter(path))
-        {
-            for(Task task : tasks)
-            {
-                writer.write(task.getID() +";" + task.getTaskStatus() + ";" + task.getTitle());
+    public void save(Collection<Task> tasks) throws StorageException {
+        try (BufferedWriter writer = Files.newBufferedWriter(path)) {
+            for (Task task : tasks) {
+                writer.write(task.getID() + ";" + task.getTaskStatus() + ";" + task.getTitle());
                 writer.newLine();
             }
-            System.out.println("These tasks is saved");
-        }catch(IOException e)
-        {
-            System.out.println("Could not write " );
+        } catch (IOException e) {
+            throw new StorageException("Could not write " + path, e);
         }
-
     }
 }
