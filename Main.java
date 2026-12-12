@@ -9,7 +9,7 @@ public class Main {
         boolean isRunning = true;
         Menu menu = new Menu();
         int choice = 0;
-        String filePath = "javaLearning/TaskManager/Tasks.txt";
+        String filePath = "TaskManager/Tasks.txt";
         FileStorage fileStorage = new FileStorage(filePath);
         TaskManager taskManager = new TaskManager(fileStorage);
         Scanner scanner = new Scanner(System.in);
