@@ -73,12 +73,34 @@ class TaskManagerTests {
     }
 
     @Test
-    public void save_Saving_Tasks() throws StorageException {
-        List<Task> tasks = new ArrayList<>(List.of(new Task(1, "adasda")));
-
+    void save_thenLoad_keepsAllFields() throws StorageException {
         Storage storage = new FileStorage(filePath);
-        Assertions.assertDoesNotThrow(() -> storage.save(tasks));
+        storage.save(List.of(new Task(7, "Buy milk; and bread", Status.DONE)));
 
-        Assertions.assertEquals(1, storage.load().size(), "Problem with saving");
+        Task loaded = storage.load().get(0);
+        Assertions.assertEquals(7, loaded.getID());
+        Assertions.assertEquals("Buy milk; and bread", loaded.getTitle());
+        Assertions.assertEquals(Status.DONE, loaded.getTaskStatus());
+    }
+
+
+    @Test
+    void changeStatus_updatesStatus() throws Exception {
+        taskManager.addTask("A");
+        taskManager.changeStatus(1, Status.DONE);
+        Assertions.assertEquals(Status.DONE, taskManager.getAll().iterator().next().getTaskStatus());
+    }
+
+    @Test
+    void saveAndLoad_continuesIdsAfterReload() throws Exception {
+        taskManager.addTask("A");
+        taskManager.addTask("B");
+        taskManager.save();
+
+        TaskManager reloaded = new TaskManager(new FileStorage(filePath));
+        reloaded.load();
+        reloaded.addTask("C");
+
+        Assertions.assertEquals(3, reloaded.getAll().size()); // без виправлення id було б 2
     }
 }
