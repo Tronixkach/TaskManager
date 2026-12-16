@@ -23,9 +23,8 @@ class TaskManagerTests {
 
     @BeforeEach
     void setUp() {
-        String filePath = tempDir.resolve("Test.txt").toString();
-        taskManager = new TaskManager(new FileStorage(filePath));
         filePath = tempDir.resolve("Test.txt").toString();
+        taskManager = new TaskManager(new FileStorage(filePath));
     }
 
 
@@ -64,5 +63,22 @@ class TaskManagerTests {
         });
         Assertions.assertEquals("Could not write " + badPath, exception.getMessage());
         Assertions.assertInstanceOf(IOException.class, exception.getCause());
+    }
+
+    @Test
+    public void load_Loading_Tasks() throws StorageException {
+        Storage storage = new FileStorage(filePath);
+        List<Task> tasks = new ArrayList<>();
+        Assertions.assertEquals(tasks,storage.load(), "Something wrong with load");
+    }
+
+    @Test
+    public void save_Saving_Tasks() throws StorageException {
+        List<Task> tasks = new ArrayList<>(List.of(new Task(1, "adasda")));
+
+        Storage storage = new FileStorage(filePath);
+        Assertions.assertDoesNotThrow(() -> storage.save(tasks));
+
+        Assertions.assertEquals(1, storage.load().size(), "Problem with saving");
     }
 }
