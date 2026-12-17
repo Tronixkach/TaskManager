@@ -1,4 +1,4 @@
-package javaLearning.TaskManager;
+package taskmanager;
 
 import java.io.*;
 import java.nio.file.Files;

@@ -1,4 +1,4 @@
-package javaLearning.TaskManager;
+package taskmanager;
 
 public class Task {
     private int id;

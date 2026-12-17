@@ -1,4 +1,4 @@
-package javaLearning.TaskManager;
+package taskmanager;
 
 public enum Status {
     TODO("TO DO"), IN_PROGRESS("IN PROGRESS"), DONE("DONE");

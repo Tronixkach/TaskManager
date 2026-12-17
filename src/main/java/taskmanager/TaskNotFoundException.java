@@ -1,4 +1,4 @@
-package javaLearning.TaskManager;
+package taskmanager;
 
 public class TaskNotFoundException extends Exception {
     public TaskNotFoundException(int id) {

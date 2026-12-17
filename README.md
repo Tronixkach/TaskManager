@@ -20,15 +20,15 @@ A console-based task manager in Java created as part of a learning project (`jav
 
 All classes live in the `javaLearning.TaskManager` package:
 
-- `Main.java` — application entry point, main loop, and console input handling.
-- `Menu.java` — prints the text menu options to the console.
-- `TaskManager.java` — business logic managing the task map (`HashMap`), `ID` counter, and load/save operations.
-- `Task.java` — task entity (`id`, `title`, `taskStatus`).
-- `Status.java` — `enum` of available task statuses.
-- `Storage.java` — storage abstraction interface (`load` and `save`).
-- `FileStorage.java` — `Storage` implementation reading and writing tasks in `id;STATUS;title` format.
-- `TaskNotFoundException.java` — exception thrown when a task with the given `ID` does not exist.
-- `StorageException.java` — exception thrown when storage I/O fails.
+- `src/main/java/taskmanager/Main.java` — application entry point, main loop, and console input handling.
+- `src/main/java/taskmanager/Menu.java` — prints the text menu options to the console.
+- `src/main/java/taskmanager/TaskManager.java` — business logic managing the task map (`HashMap`), `ID` counter, and load/save operations.
+- `src/main/java/taskmanager/Task.java` — task entity (`id`, `title`, `taskStatus`).
+- `src/main/java/taskmanager/Status.java` — `enum` of available task statuses.
+- `src/main/java/taskmanager/Storage.java` — storage abstraction interface (`load` and `save`).
+- `src/main/java/taskmanager/FileStorage.java` — `Storage` implementation reading and writing tasks in `id;STATUS;title` format.
+- `src/main/java/taskmanager/TaskNotFoundException.java` — exception thrown when a task with the given `ID` does not exist.
+- `src/main/java/taskmanager/StorageException.java` — exception thrown when storage I/O fails.
 - `TaskManagerTESTS.java` — JUnit 5 tests for `TaskManager` and `FileStorage` (error handling and file writing).
 ## Data Storage Format
 

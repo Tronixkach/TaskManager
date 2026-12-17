@@ -1,4 +1,4 @@
-package javaLearning.TaskManager;
+package taskmanager;
 
 import java.io.IOException;
 import java.util.InputMismatchException;
@@ -9,7 +9,7 @@ public class Main {
         boolean isRunning = true;
         Menu menu = new Menu();
         int choice = 0;
-        String filePath = "Task.txt";
+        String filePath = "Tasks.txt";
         FileStorage fileStorage = new FileStorage(filePath);
         TaskManager taskManager = new TaskManager(fileStorage);
         Scanner scanner = new Scanner(System.in);
